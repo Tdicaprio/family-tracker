@@ -1,0 +1,23 @@
+rules_version = '2';
+// Only someone holding the family code can read or write. This file has the code's fingerprint, not the code, so it is safe to publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /families/{code} {
+      function family() { return hashing.sha256(code).toBase64() == 'PkCZddNVTDG4mVROcN2ONk9BJPlg3RrcZKWvLEFYCWQ='; }
+      function text(k, n) { return !(k in request.resource.data) || request.resource.data[k] == null || (request.resource.data[k] is string && request.resource.data[k].size() <= n); }
+      function only(keys) { return request.resource.data.keys().hasOnly(keys); }
+      match /family/{id} {
+        allow read, delete: if family();
+        allow create, update: if family() && only(['name', 'look', 'at', 'idea']) && text('name', 24) && request.resource.data.look is map && request.resource.data.look.size() <= 12 && text('at', 40) && text('idea', 40);
+      }
+      match /places/{id} {
+        allow read, delete: if family();
+        allow create, update: if family() && only(['name', 'near', 'kind', 'blurb', 'rainy', 'x', 'y']) && text('name', 60) && text('near', 60) && text('kind', 20) && text('blurb', 300) && request.resource.data.x is number && request.resource.data.y is number;
+      }
+      match /plans/{id} {
+        allow read, delete: if family();
+        allow create, update: if family() && only(['place', 'placeName', 'date', 'who', 'note']) && text('place', 40) && text('placeName', 60) && text('date', 10) && text('note', 800) && request.resource.data.who is list && request.resource.data.who.size() <= 30;
+      }
+    }
+  }
+}

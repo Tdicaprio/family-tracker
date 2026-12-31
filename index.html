@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Family Tracker</title>
+<meta name="claude:search" content="A shared, playful map of Anglesey and North Wales for choosing family days out. Each person has a cartoon avatar and drags it to the beach, castle or attraction they want to visit, which counts as their vote. It shows the leading place, flags for who suggested what, and a list of planned days. The map is a painted woodland landscape on real survey data under an aurora. Looks like Snap Map, but it never tracks anyone's location.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="map" aria-label="Map of Anglesey and North Wales">
+  <div id="world" aria-hidden="true"></div>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+  <div id="pins"></div>
+  <div id="people"></div>
+  <header>
+    <div class="bar"><h1>Family Tracker</h1><span id="status" role="status">Connecting</span><claude-people></claude-people><claude-share></claude-share></div>
+    <div id="filters" role="group" aria-label="Show on the map"></div>
+  </header>
+  <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-label="Show the whole map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div id="hint" hidden></div>
+  <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+  <section id="dock" aria-label="Avatars at home"></section>
+</main>
+<aside id="panel">
+  <nav><button data-tab="votes" aria-pressed="true">Votes</button><button data-tab="days">Planned days</button><button data-tab="places">Places</button><button id="grow" aria-label="Make this panel taller" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></nav>
+  <div id="body"></div>
+</aside>
+<dialog id="dlg" aria-label="Details"><div id="dbox"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="places.js"></script>
+<script src="names.js"></script>
+<script src="avatars.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
